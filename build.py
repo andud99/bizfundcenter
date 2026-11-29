@@ -264,7 +264,7 @@ def send_js():
             "  }\n"
             "  function sendForm(fd, type) {\n"
             "    if (!fd.has('유입 경로')) fd.append('유입 경로', srcLabel(BF_SRC));\n"
-            "    if (!GAS_URL) return fetch(FORM_URL, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } });\n"
+            "    if (!GAS_URL) return Promise.reject(new Error('no form endpoint'));\n"
             "    var pairs = [], subj = '';\n"
             "    fd.forEach(function (v, k) { if (k === '_subject') subj = v; else if (k.charAt(0) !== '_') pairs.push([k, String(v)]); });\n"
             "    var body = new URLSearchParams({ type: type, subject: subj, payload: JSON.stringify(pairs) });\n"
@@ -276,7 +276,7 @@ def build_apply():
     content = f"""<section class="wrap apply">
   <h1>무료 상담 신청</h1>
   <p class="lead">아래 내용을 남겨주시면 담당자가 확인 후 연락드립니다. 회사 상황에 맞는 자금 종류와 신청 순서를 함께 정리해 드립니다.</p>
-  <form id="fundForm" action="{esc(SITE['formspree'])}" method="POST">
+  <form id="fundForm" action="#" method="POST">
     <label>성함<input type="text" name="name" autocomplete="name" required></label>
     <label>회사명<input type="text" name="company" autocomplete="organization" required></label>
     <label>연락처<input type="tel" name="phone" autocomplete="tel" required></label>
@@ -304,7 +304,7 @@ def build_apply():
 </section>
 <script>
 (function () {{
-  var FORM_URL = '{esc(SITE['formspree'])}';
+  var FORM_URL = '';
   {send_js()}  var form = document.getElementById('fundForm');
   var note = document.getElementById('formNote');
   form.addEventListener('submit', function (e) {{
@@ -560,7 +560,7 @@ def build_limit():
     loss: 0.7, certBonus: 0.1, certMax: 0.3, rangeLow: 0.7
   }};
 
-  var FORM_URL = '{esc(SITE['formspree'])}';
+  var FORM_URL = '';
   {send_js()}  var last = null;
   function $(id) {{ return document.getElementById(id); }}
   function num(id) {{ var v = parseFloat($(id).value); return v > 0 ? v : 0; }}
@@ -903,7 +903,7 @@ def build_check():
 </section>
 <script>
 (function () {{
-  var FORM_URL = '{esc(SITE['formspree'])}';
+  var FORM_URL = '';
   {send_js()}  function $(id) {{ return document.getElementById(id); }}
   function val(n) {{ return document.querySelector('input[name="' + n + '"]:checked').value; }}
   function txt(n) {{ return document.querySelector('input[name="' + n + '"]:checked').nextElementSibling.textContent; }}
@@ -1155,7 +1155,7 @@ def build_careers():
 </section>
 <script>
 (function () {{
-  var FORM_URL = '{esc(SITE['formspree'])}';
+  var FORM_URL = '';
   {send_js()}
   function $(id) {{ return document.getElementById(id); }}
   function val(n) {{ var r = document.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ''; }}
