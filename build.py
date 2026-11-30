@@ -83,6 +83,8 @@ HEAD = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="naver-site-verification" content="d2a2f0fcdc7f80510ab42e256d2caefc279a14d4" />
 <meta name="google-site-verification" content="44HQXpzdSIIOnvWg4qA-urNnDeNAu5dnSopqffZYgrE" />
+<script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{pixel}');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={pixel}&ev=PageView&noscript=1"></noscript>
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}">
@@ -153,7 +155,7 @@ def page(title, desc, canonical, content, ogtype="website"):
         title=esc(title), desc=esc(desc), canonical=esc(canonical), ogtype=ogtype,
         site=esc(SITE["title"]), full=FULL, base=BASE, home=esc(SITE["homepage"]),
         address=esc(SITE["address"]), phone=esc(SITE["phone"]), email=esc(SITE["email"]),
-        ceo=esc(SITE["ceo"]), bizno=esc(SITE["bizno"]),
+        ceo=esc(SITE["ceo"]), bizno=esc(SITE["bizno"]), pixel=esc(SITE.get("meta_pixel", "")),
     )
     return HEAD.format(**ctx) + content + FOOT.format(**ctx)
 
@@ -264,6 +266,7 @@ def send_js():
             "  }\n"
             "  function sendForm(fd, type) {\n"
             "    if (!fd.has('유입 경로')) fd.append('유입 경로', srcLabel(BF_SRC));\n"
+            "    try { if (window.fbq) { if (type === '입사지원') fbq('track', 'SubmitApplication'); else fbq('track', 'Lead', { content_name: type }); } } catch (e) {}\n"
             "    if (!GAS_URL) return Promise.reject(new Error('no form endpoint'));\n"
             "    var pairs = [], subj = '';\n"
             "    fd.forEach(function (v, k) { if (k === '_subject') subj = v; else if (k.charAt(0) !== '_') pairs.push([k, String(v)]); });\n"
@@ -949,7 +952,7 @@ def build_check():
     $('calcNote').textContent = '';
     $('calcCard').scrollIntoView({{ behavior: 'smooth', block: 'start' }});
   }}
-  $('qNext').addEventListener('click', function () {{ step(2); }});
+  $('qNext').addEventListener('click', function () {{ try {{ if (window.fbq) fbq('trackCustom', 'QuickCalcNext', {{ range: $('range').textContent }}); }} catch (e) {{}} step(2); }});
   $('qBack').addEventListener('click', function () {{ step(1); }});
   $('qStep2').addEventListener('submit', function (e) {{
     e.preventDefault();
