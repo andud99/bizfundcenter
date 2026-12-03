@@ -68,6 +68,7 @@ def build_site_pages(posts, ctx):
     <p class="lead">운전자금·시설자금부터 인증, 재무구조까지. 회사 상황을 숫자로 보고 받을 수 있는 자금과 순서를 정리해 드립니다.</p>
     <div class="hm-btns">
       <a class="btn" href="{BASE}/limit/">예상 한도 계산하기</a>
+      <a class="btn btn-ghost" href="{BASE}/tax/">인증·절세 진단</a>
       <a class="btn btn-ghost" href="{BASE}/apply/">무료 상담 신청</a>
     </div>
     <ul class="hm-stats">
@@ -214,7 +215,18 @@ def build_site_pages(posts, ctx):
     </div>
   </div>
 </section>
-{cta_band}
+<section class="sp-band">
+  <div class="wrap wide sp-band-row">
+    <div>
+      <h2>우리 회사가 놓치고 있는 인증과 절세 항목은?</h2>
+      <p>몇 가지만 누르면 받을 수 있는 인증과 확인해 볼 절세 항목이 바로 나옵니다. 법인·개인사업자 모두 무료입니다.</p>
+    </div>
+    <div class="sp-band-btns">
+      <a class="btn" href="{BASE}/tax/">1분 인증·절세 진단</a>
+      <a class="btn btn-ghost" href="{BASE}/apply/">무료 상담 신청</a>
+    </div>
+  </div>
+</section>
 """
     write("support/index.html", page(f"경영지원 | {ORG}", "기업부설연구소 인증지원과 재무관리·기업등급 관리. 다음 자금을 더 좋은 조건으로 받는 회사를 만듭니다.", FULL + "/support/", support))
 

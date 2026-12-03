@@ -109,10 +109,10 @@ HEAD = """<!doctype html>
     <nav class="nav">
       <div class="nav-item"><a href="{base}/about/">회사소개</a><div class="nav-sub"><a href="{base}/about/">인사말</a><a href="{base}/about/location/">오시는 길</a></div></div>
       <div class="nav-item"><a href="{base}/funding/working/">자금지원</a><div class="nav-sub"><a href="{base}/funding/working/">운전자금</a><a href="{base}/funding/facility/">시설자금</a></div></div>
-      <div class="nav-item"><a href="{base}/support/">경영지원</a><div class="nav-sub"><a href="{base}/support/#certification">인증지원</a><a href="{base}/support/#finance">경영·재무지원</a></div></div>
+      <div class="nav-item"><a href="{base}/support/">경영지원</a><div class="nav-sub"><a href="{base}/support/#certification">인증지원</a><a href="{base}/support/#finance">경영·재무지원</a><a href="{base}/tax/">인증·절세 진단</a></div></div>
       <div class="nav-item"><a href="{base}/info/">자금정보</a></div>
       <div class="nav-item"><a href="{base}/results/">지원사례</a></div>
-      <div class="nav-item"><a href="{base}/limit/">한도산출</a></div>
+      <div class="nav-item"><a href="{base}/limit/">무료진단</a><div class="nav-sub"><a href="{base}/limit/">자금 한도 산출</a><a href="{base}/tax/">인증·절세 진단</a></div></div>
       <div class="nav-item"><a href="{base}/careers/">입사지원</a></div>
       <a class="nav-cta" href="{base}/apply/">상담 신청</a>
     </nav>
