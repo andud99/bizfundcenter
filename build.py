@@ -999,7 +999,7 @@ def build_tax():
     content = f"""<section class="lim-hero tx-hero">
   <div class="lim-hero-in">
     <div class="lim-copy">
-      <figure class="tx-photo"><img src="{BASE}/assets/results/04.jpg" alt="연구소에서 일하는 연구원들" width="1024" height="559" loading="eager">
+      <figure class="tx-photo"><img src="{BASE}/assets/tax/office.jpg" alt="사무실에서 일하는 직원들" width="1024" height="559" loading="eager">
         <figcaption><span>✓ 기업부설연구소</span><span>✓ 벤처·이노비즈</span><span>✓ 절세 점검</span></figcaption></figure>
       <p class="lim-badge">1분 인증·절세 진단</p>
       <h1>우리 회사가<br><em>놓치고 있는</em><br>인증과 세금 혜택은?</h1>
