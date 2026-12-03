@@ -572,3 +572,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .tx-done p { line-height: 1.6; }
 .lim-q small { font-weight: 500; color: #6b7280; font-size: 12px; }
 .lim-chips[hidden], .lim-page[hidden] { display: none !important; }
+.tx-hero .lim-hero-in { align-items: start; }
+.tx-hero .lim-copy { position: sticky; top: 96px; }
+.tx-photo { position: relative; margin: 0 0 28px; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.tx-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.tx-photo figcaption { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.tx-photo figcaption span { background: rgba(255,255,255,.94); color: #181c26; font-size: 13px; font-weight: 700; padding: 6px 11px; border-radius: 10px; }
+@media (max-width: 900px) {
+  .tx-hero .lim-copy { position: static; }
+  .tx-photo { margin-bottom: 20px; border-radius: 14px; }
+  .tx-photo img { aspect-ratio: 2 / 1; }
+  .tx-photo figcaption span { font-size: 12px; padding: 5px 9px; }
+}
