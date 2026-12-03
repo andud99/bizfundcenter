@@ -556,3 +556,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .site-head .nav { font-size: 16px; gap: 22px; }
 .site-head .nav .nav-cta { padding: 9px 18px; font-size: 16px; }
 @media (max-width: 960px) { .site-head .masthead-row { min-height: 64px; } .site-head .brand { font-size: 21px; } }
+/* 인증·절세 진단 (/tax/) */
+.tx-live { text-align: left; }
+.tx-live .q-live-k, .tx-live .q-live-v { text-align: center; }
+.tx-live .q-live-v { font-size: clamp(22px, 5.6vw, 28px); }
+.tx-res { margin-top: 12px; }
+.tx-k { margin: 12px 0 6px; font-size: 13px; font-weight: 700; color: var(--pink); }
+.tx-res ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tx-res li { background: rgba(255,255,255,.07); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; }
+.tx-res li b { font-size: 15px; color: #fff; }
+.tx-res li span { font-size: 12.5px; color: #c9ccd4; }
+.tx-res li.tx-none { font-size: 13px; color: #c9ccd4; }
+.tx-done { text-align: center; padding: 18px 4px 6px; }
+.tx-done-t { font-size: 22px; font-weight: 800; margin: 0 0 8px; }
+.tx-done p { line-height: 1.6; }
+.lim-q small { font-weight: 500; color: #6b7280; font-size: 12px; }
+.lim-chips[hidden], .lim-page[hidden] { display: none !important; }

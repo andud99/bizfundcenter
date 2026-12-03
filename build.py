@@ -989,6 +989,226 @@ def build_check():
     write("check/index.html", html)
 
 
+def build_tax():
+    """인증·절세 1분 진단 랜딩 (/tax/). 결과는 '가능성' 수준으로만 보여 주고 금액은 약속하지 않는다."""
+    content = f"""<section class="lim-hero">
+  <div class="lim-hero-in">
+    <div class="lim-copy">
+      <p class="lim-badge">1분 인증·절세 진단</p>
+      <h1>우리 회사가<br><em>놓치고 있는</em><br>인증과 세금 혜택은?</h1>
+      <p class="lim-sub">몇 가지만 눌러 보세요. <br>받을 수 있는 인증과 확인해 볼 절세 항목이 바로 나옵니다.</p>
+      <ul class="lim-stats">
+        <li><span>진단 대상</span><b>전체<small> 사업자</small></b></li>
+        <li><span>진단 항목</span><b>14<small>가지</small></b></li>
+        <li><span>기업 컨설팅 현장</span><b class="lim-since">SINCE 2013</b></li>
+      </ul>
+      <p class="lim-statnote">결과는 가능성 안내이며, 실제 적용은 회사 자료 확인 후 정해집니다.</p>
+    </div>
+
+    <div class="lim-card" id="calcCard">
+      <div class="lim-card-head">
+        <p class="lim-chip-dark">1단계 · 무료 진단</p>
+        <ol class="lim-prog" aria-label="진행 단계"><li class="on">진단</li><li>상담 신청</li></ol>
+      </div>
+      <div class="lim-page" id="qStep1">
+        <div class="lim-field"><p class="lim-q">사업자 형태</p>
+          <div class="lim-chips c2" role="radiogroup">
+            <label><input type="radio" name="biz" value="corp" checked><span>법인</span></label>
+            <label><input type="radio" name="biz" value="indiv"><span>개인사업자</span></label>
+          </div>
+        </div>
+        <div class="lim-field"><p class="lim-q">업종</p>
+          <div class="lim-chips c2" role="radiogroup">
+            <label><input type="radio" name="ind" value="mfg" checked><span>제조</span></label>
+            <label><input type="radio" name="ind" value="it"><span>IT·지식서비스</span></label>
+            <label><input type="radio" name="ind" value="whole"><span>도소매·유통</span></label>
+            <label><input type="radio" name="ind" value="etc"><span>건설·기타 서비스</span></label>
+          </div>
+        </div>
+        <div class="lim-field"><p class="lim-q">업력</p>
+          <div class="lim-chips c3" role="radiogroup">
+            <label><input type="radio" name="age" value="1"><span>3년 미만</span></label>
+            <label><input type="radio" name="age" value="2" checked><span>3~7년</span></label>
+            <label><input type="radio" name="age" value="3"><span>7년 이상</span></label>
+          </div>
+        </div>
+        <div class="lim-field"><p class="lim-q">최근 1년 매출</p>
+          <div class="lim-chips c3" role="radiogroup">
+            <label><input type="radio" name="rev" value="1"><span>10억 미만</span></label>
+            <label><input type="radio" name="rev" value="2" checked><span>10~50억</span></label>
+            <label><input type="radio" name="rev" value="3"><span>50억 이상</span></label>
+          </div>
+        </div>
+        <div class="lim-field"><p class="lim-q">연구·기술 담당 직원 <small>(이공계 전공 또는 관련 경력)</small></p>
+          <div class="lim-chips c3" role="radiogroup">
+            <label><input type="radio" name="rnd" value="0" checked><span>없음</span></label>
+            <label><input type="radio" name="rnd" value="1"><span>1명</span></label>
+            <label><input type="radio" name="rnd" value="2"><span>2명 이상</span></label>
+          </div>
+        </div>
+        <div class="lim-field"><p class="lim-q">이미 가진 것 <small>(모두 선택)</small></p>
+          <div class="lim-chips c2">
+            <label><input type="checkbox" name="has" value="lab"><span>기업부설연구소</span></label>
+            <label><input type="checkbox" name="has" value="dept"><span>연구개발전담부서</span></label>
+            <label><input type="checkbox" name="has" value="venture"><span>벤처기업</span></label>
+            <label><input type="checkbox" name="has" value="inno"><span>이노비즈</span></label>
+            <label><input type="checkbox" name="has" value="main"><span>메인비즈</span></label>
+            <label><input type="checkbox" name="has" value="patent"><span>특허</span></label>
+          </div>
+        </div>
+        <div class="lim-field"><p class="lim-q">요즘 고민 <small>(모두 선택)</small></p>
+          <div class="lim-chips c2" id="worryCorp">
+            <label><input type="checkbox" name="worry" value="loan"><span>가지급금이 있다</span></label>
+            <label><input type="checkbox" name="worry" value="surplus"><span>이익잉여금이 많이 쌓였다</span></label>
+            <label><input type="checkbox" name="worry" value="pay"><span>대표 급여·배당 설계</span></label>
+            <label><input type="checkbox" name="worry" value="succ"><span>가업승계·지분 정리</span></label>
+          </div>
+          <div class="lim-chips c2" id="worryIndiv" hidden>
+            <label><input type="checkbox" name="worryI" value="convert"><span>소득세가 너무 많다</span></label>
+            <label><input type="checkbox" name="worryI" value="hire"><span>직원을 늘렸다</span></label>
+          </div>
+        </div>
+        <div class="q-live tx-live" aria-live="polite">
+          <p class="q-live-k">진단 결과</p>
+          <p class="q-live-v" id="txHead">-</p>
+          <div class="tx-res">
+            <p class="tx-k">받을 수 있는 인증</p><ul id="txCert"></ul>
+            <p class="tx-k">확인해 볼 절세 항목</p><ul id="txTax"></ul>
+          </div>
+        </div>
+        <button class="lim-next" type="button" id="qNext">우리 회사 맞춤 진단 받기 →</button>
+        <p class="q-hint">조건·서류·순서와 예상 효과는 회사 자료를 보고 상담에서 정리해 드립니다.</p>
+      </div>
+
+      <form class="lim-page" id="qStep2" novalidate hidden>
+        <p class="lim-q">맞춤 진단을 받아 보실 연락처</p>
+        <label class="lim-in">성함<input id="cName" type="text" autocomplete="name" placeholder="대표자 성함"></label>
+        <label class="lim-in">연락처<input id="cPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000"></label>
+        <label class="lim-in">회사명 <small>(선택)</small><input id="cCo" type="text" autocomplete="organization" placeholder="회사명"></label>
+        <div class="lim-consent">
+          <label><input type="checkbox" id="cAgree"> 개인정보 수집·이용에 동의합니다 (필수)</label>
+          <details>
+            <summary>내용 보기</summary>
+            <ul>
+              <li>수집 항목: 성함, 연락처, 회사명, 이 화면에서 고른 회사 정보</li>
+              <li>수집 목적: 인증·절세 진단 안내 및 상담 연락</li>
+              <li>보유 기간: 수집일로부터 1년. 기간이 지나거나 삭제를 요청하시면 지체 없이 파기합니다.</li>
+              <li>처리: 접수 내용은 기업자금센터 담당자에게만 전달됩니다.</li>
+              <li>동의를 거부할 수 있으며, 거부하시면 상담 신청을 할 수 없습니다.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="lim-nav"><button class="lim-back" type="button" id="qBack">이전</button><button class="btn lim-submit" type="submit">무료 진단 신청</button></div>
+      </form>
+      <div class="lim-page tx-done" id="qDone" hidden>
+        <p class="tx-done-t">신청이 접수되었습니다</p>
+        <p>담당자가 영업일 기준 1일 안에 연락드립니다. <br>사업자등록증과 최근 재무제표가 있으면 더 정확하게 봐 드릴 수 있어요.</p>
+        <a class="lim-next" href="{SITE["homepage"]}">홈페이지 둘러보기</a>
+      </div>
+      <p class="form-note" id="calcNote" role="status"></p>
+      <p class="lim-foot">상담 비용 0원 · 구체적인 세무 판단은 세무 전문가 검토를 거칩니다</p>
+    </div>
+  </div>
+</section>
+<script>
+(function () {{
+  var FORM_URL = '';
+  {send_js()}  function $(id) {{ return document.getElementById(id); }}
+  function val(n) {{ return document.querySelector('input[name="' + n + '"]:checked').value; }}
+  function txt(n) {{ return document.querySelector('input[name="' + n + '"]:checked').nextElementSibling.textContent; }}
+  function many(n) {{ return Array.prototype.map.call(document.querySelectorAll('input[name="' + n + '"]:checked'), function (x) {{ return x.value; }}); }}
+  function manyTxt(n) {{ return Array.prototype.map.call(document.querySelectorAll('input[name="' + n + '"]:checked'), function (x) {{ return x.nextElementSibling.textContent; }}); }}
+  var last = null;
+  function diagnose() {{
+    var biz = val('biz'), ind = val('ind'), age = val('age'), rev = val('rev'), rnd = Number(val('rnd'));
+    var has = many('has'), H = function (k) {{ return has.indexOf(k) >= 0; }};
+    var w = biz === 'corp' ? many('worry') : many('worryI'), W = function (k) {{ return w.indexOf(k) >= 0; }};
+    var tech = ind === 'mfg' || ind === 'it';
+    var lab = H('lab') || H('dept');
+    var cert = [], tax = [];
+    if (!lab) {{
+      if (rnd >= 2) cert.push(['기업부설연구소', '연구 인력 요건에 가까워요']);
+      else if (rnd === 1) cert.push(['연구개발전담부서', '연구 인력 1명으로 시작할 수 있어요']);
+      else if (tech) cert.push(['연구개발전담부서', '기술 담당 1명을 지정하면 검토할 수 있어요']);
+    }}
+    if (!H('venture') && (tech || lab || H('patent'))) cert.push(['벤처기업', lab ? '연구소·전담부서가 있으면 유리해요' : '기술·특허가 있으면 검토할 수 있어요']);
+    if (!H('inno') && age !== '1' && (tech || lab || H('patent'))) cert.push(['이노비즈', '업력 3년 이상 기술 기업 대상']);
+    if (!H('main') && age !== '1') cert.push(['메인비즈', '업력 3년 이상 경영 혁신 기업 대상']);
+    if (!H('patent') && tech) cert.push(['특허 출원', '인증 평가와 기술 점수에 가점']);
+    if (lab || rnd >= 1) tax.push(['연구·인력개발비 세액공제', lab ? '연구원 인건비 등을 공제받고 있는지 확인' : '연구소·전담부서가 있어야 공제 대상']);
+    if (age === '1') tax.push(['창업 중소기업 세액감면', '업종·지역에 따라 감면 대상인지 확인']);
+    if (biz === 'indiv' && W('hire') || biz === 'corp') tax.push(['고용 관련 세액공제', '직원이 늘었다면 공제 여부 확인']);
+    if (biz === 'corp') {{
+      if (W('loan')) tax.push(['가지급금 정리', '인정이자·세무조사 위험을 줄이는 순서']);
+      if (W('surplus')) tax.push(['이익잉여금 관리', '주식 가치·향후 세금 부담 점검']);
+      if (W('pay')) tax.push(['대표 급여·배당 설계', '법인세와 개인 소득세의 균형']);
+      if (W('succ')) tax.push(['가업승계 준비', '지분 이전 시기와 방법 검토']);
+    }} else {{
+      if (W('convert') || rev !== '1') tax.push(['법인 전환 검토', '소득세와 법인세 부담 비교']);
+    }}
+    return {{ cert: cert, tax: tax }};
+  }}
+  function fill(ul, items, empty) {{
+    ul.innerHTML = '';
+    if (!items.length) {{ var li = document.createElement('li'); li.className = 'tx-none'; li.textContent = empty; ul.appendChild(li); return; }}
+    items.forEach(function (x) {{ var li = document.createElement('li'); var b = document.createElement('b'); b.textContent = x[0]; var s = document.createElement('span'); s.textContent = x[1]; li.appendChild(b); li.appendChild(s); ul.appendChild(li); }});
+  }}
+  function update() {{
+    var corp = val('biz') === 'corp';
+    $('worryCorp').hidden = !corp; $('worryIndiv').hidden = corp;
+    var r = last = diagnose();
+    $('txHead').textContent = '인증 ' + r.cert.length + '개 · 절세 항목 ' + r.tax.length + '개';
+    fill($('txCert'), r.cert, '지금 가진 인증 외에 더 볼 것이 적어요. 유지·갱신 관리를 확인해 보세요.');
+    fill($('txTax'), r.tax, '고민을 골라 주시면 항목이 나옵니다.');
+  }}
+  document.querySelectorAll('#qStep1 input').forEach(function (x) {{ x.addEventListener('change', update); }});
+  update();
+  function step(n) {{
+    $('qStep1').hidden = n !== 1; $('qStep2').hidden = n !== 2; $('qDone').hidden = n !== 3;
+    document.querySelectorAll('.lim-prog li').forEach(function (li, i) {{ li.classList.toggle('on', i < Math.min(n, 2)); }});
+    $('calcNote').textContent = '';
+    $('calcCard').scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+  }}
+  $('qNext').addEventListener('click', function () {{ try {{ if (window.fbq) fbq('trackCustom', 'TaxCheckNext', {{ result: $('txHead').textContent }}); }} catch (e) {{}} step(2); }});
+  $('qBack').addEventListener('click', function () {{ step(1); }});
+  $('qStep2').addEventListener('submit', function (e) {{
+    e.preventDefault();
+    if (!$('cName').value.trim()) {{ $('calcNote').textContent = '성함을 넣어 주세요.'; $('cName').focus(); return; }}
+    if ($('cPhone').value.replace(/\\D/g, '').length < 9) {{ $('calcNote').textContent = '연락 가능한 번호를 넣어 주세요.'; $('cPhone').focus(); return; }}
+    if (!$('cAgree').checked) {{ $('calcNote').textContent = '개인정보 수집·이용에 동의하셔야 신청할 수 있습니다.'; $('cAgree').focus(); return; }}
+    var r = last, corp = val('biz') === 'corp';
+    var worries = corp ? manyTxt('worry') : manyTxt('worryI');
+    var info = [
+      ['대표자', $('cName').value.trim()],
+      ['연락처', $('cPhone').value.trim()],
+      ['회사명', $('cCo').value.trim() || '-'],
+      ['문의 분야', '인증·절세 진단'],
+      ['회사 개요', txt('biz') + ' · ' + txt('ind') + ' · 업력 ' + txt('age') + ' · 매출 ' + txt('rev') + ' · 연구 인력 ' + txt('rnd')],
+      ['보유 인증', manyTxt('has').join(', ') || '없음'],
+      ['고민', worries.join(', ') || '-'],
+      ['진단 인증', r.cert.map(function (x) {{ return x[0]; }}).join(', ') || '-'],
+      ['진단 절세', r.tax.map(function (x) {{ return x[0]; }}).join(', ') || '-']
+    ];
+    var fd = new FormData();
+    info.forEach(function (x) {{ fd.append(x[0], x[1]); }});
+    fd.append('개인정보 동의', '동의함 (' + new Date().toLocaleString('ko-KR') + ')');
+    fd.append('_subject', '[인증·절세 진단] ' + $('cName').value.trim() + ' / ' + $('cPhone').value.trim() + ' / ' + txt('biz') + ' ' + txt('ind'));
+    var btn = $('qStep2').querySelector('button[type=submit]');
+    btn.disabled = true; $('calcNote').textContent = '접수 중입니다...';
+    var done = function () {{ step(3); }};
+    var fail = function () {{ btn.disabled = false; $('calcNote').textContent = '접수가 안 됐어요. 잠시 후 다시 눌러 주시거나 {SITE["phone"]}로 전화 주세요.'; }};
+    sendForm(fd, '상담신청').then(done, fail);
+  }});
+}})();
+</script>
+"""
+    html = page("1분 인증·절세 진단 | 기업자금센터", "법인·개인사업자 모두. 몇 가지만 누르면 받을 수 있는 인증(연구소·벤처·이노비즈·메인비즈)과 확인해 볼 절세 항목을 바로 보여드립니다.", FULL + "/tax/", content)
+    nav_old = html[html.index('<nav class="nav">'):html.index('</nav>') + 6]
+    html = html.replace(BURGER, "", 1).replace('class="masthead site-head"', 'class="masthead"', 1)
+    html = html.replace(nav_old, f'<nav class="nav">\n      <a class="nav-home" href="{SITE["homepage"]}">홈페이지</a>\n      <a class="nav-cta" href="#calcCard">1분 진단</a>\n    </nav>', 1)
+    write("tax/index.html", html)
+
+
 def build_careers():
     years = datetime.now(KST).year - 2013
     content = f"""<section class="lim-hero cr-hero">
@@ -1251,7 +1471,7 @@ def build_feed(posts, extra=()):
 <description>{esc(SITE['description'])}</description><language>ko</language><lastBuildDate>{now}</lastBuildDate>
 {items}</channel></rss>
 """)
-    urls = [FULL + u for u in extra] + [f"{FULL}/apply/", f"{FULL}/limit/", f"{FULL}/results/", f"{FULL}/careers/"] + [f"{FULL}/p/{p['slug']}/" for p in posts]
+    urls = [FULL + u for u in extra] + [f"{FULL}/apply/", f"{FULL}/limit/", f"{FULL}/results/", f"{FULL}/careers/", f"{FULL}/tax/"] + [f"{FULL}/p/{p['slug']}/" for p in posts]
     urls += [f"{FULL}/c/{v}/" for v in CATEGORIES.values()]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
@@ -1287,6 +1507,7 @@ def main():
     build_results()
     build_careers()
     build_check()
+    build_tax()
     extra = build_site_pages(posts, dict(page=page, write=write, esc=esc, chip=chip, BASE=BASE, FULL=FULL, SITE=SITE, ROOT=ROOT))
     build_widget(posts)
     build_feed(posts, extra)
