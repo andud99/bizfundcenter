@@ -98,7 +98,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="{base}/assets/style.css">
+<link rel="stylesheet" href="{base}/assets/style.css?v={cssv}">
 </head>
 <body>
 <header class="masthead site-head">
@@ -150,12 +150,17 @@ BURGER = """    <input type="checkbox" id="navToggle" class="nav-toggle" aria-la
 """
 
 
+import hashlib
+CSS_VER = hashlib.md5((Path(__file__).parent / "assets" / "style.css").read_bytes()).hexdigest()[:8]
+
+
 def page(title, desc, canonical, content, ogtype="website"):
     ctx = dict(
         title=esc(title), desc=esc(desc), canonical=esc(canonical), ogtype=ogtype,
         site=esc(SITE["title"]), full=FULL, base=BASE, home=esc(SITE["homepage"]),
         address=esc(SITE["address"]), phone=esc(SITE["phone"]), email=esc(SITE["email"]),
         ceo=esc(SITE["ceo"]), bizno=esc(SITE["bizno"]), pixel=esc(SITE.get("meta_pixel", "")), pixel2=esc(SITE.get("meta_pixel_2", "")),
+        cssv=CSS_VER,
     )
     return HEAD.format(**ctx) + content + FOOT.format(**ctx)
 
