@@ -1204,7 +1204,7 @@ def build_tax():
     btn.disabled = true; $('calcNote').textContent = '접수 중입니다...';
     var done = function () {{ step(3); }};
     var fail = function () {{ btn.disabled = false; $('calcNote').textContent = '접수가 안 됐어요. 잠시 후 다시 눌러 주시거나 {SITE["phone"]}로 전화 주세요.'; }};
-    sendForm(fd, '상담신청').then(done, fail);
+    sendForm(fd, '인증절세').then(done, fail);
   }});
 }})();
 </script>
